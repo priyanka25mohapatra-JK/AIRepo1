@@ -1,0 +1,28 @@
+{
+  "name": "AI_Playwright_20260503_185015",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --workers=75%",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:bs": "BROWSERSTACK=true playwright test",
+    "test:parallel": "playwright test --workers=100%",
+    "allure:gen": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:report": "npm run test && npm run allure:gen && npm run allure:open",
+    "test:smoke": "playwright test --project=chromium --workers=75%",
+    "report:gen": "node -e \"console.log('Playwright HTML report is generated during test run: playwright-report/index.html')\"",
+    "report:open": "playwright show-report playwright-report",
+    "report:email": "node utils/sendReportEmail.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "allure-playwright": "^3.0.0",
+    "allure-commandline": "^2.29.0",
+    "dotenv": "^16.0.0",
+    "nodemailer": "^6.9.16",
+    "archiver": "^7.0.1"
+  }
+}

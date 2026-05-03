@@ -1,0 +1,40 @@
+name: Automation Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm test
+        env:
+          BASE_URL:      ${{ secrets.BASE_URL }}
+          WORKERS:       75%
+          PW_WORKERS:    75%
+          MAX_INSTANCES: 4
+          BS_USERNAME:   ${{ secrets.BS_USERNAME }}
+          BS_ACCESS_KEY: ${{ secrets.BS_ACCESS_KEY }}
+      - run: npm run report:gen
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: |
+            playwright-report/
+            allure-results/
+          retention-days: 30

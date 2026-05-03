@@ -1,0 +1,31 @@
+{
+  "baseUrl": "https://www.amazon.com",
+  "searchTerms": [
+    "laptop",
+    "wireless headphones",
+    "phone"
+  ],
+  "priceRanges": [
+    {
+      "min": 100,
+      "max": 500
+    },
+    {
+      "min": 0,
+      "max": 50
+    },
+    {
+      "min": 1000,
+      "max": 5000
+    }
+  ],
+  "brands": [
+    "Apple",
+    "Amazon",
+    "Sony"
+  ],
+  "reviewRatings": [
+    "4",
+    "3"
+  ]
+}
